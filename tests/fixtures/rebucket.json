@@ -1,0 +1,15 @@
+{
+  "note": "Shared fixture: Python and JS must bucket identically (5 equal-width bins, last bin closed). Hand-computed.",
+  "points": [
+    {"conf": 0.1, "correct": 0},
+    {"conf": 0.3, "correct": 0},
+    {"conf": 0.5, "correct": 1},
+    {"conf": 0.7, "correct": 1},
+    {"conf": 0.9, "correct": 1},
+    {"conf": 0.95, "correct": 0}
+  ],
+  "cases": [
+    {"threshold": 0.5, "expected": {"n": 4, "counts": [0, 0, 1, 1, 2], "ece": 0.4125}},
+    {"threshold": 0.0, "expected": {"n": 6, "counts": [1, 1, 1, 1, 2], "ece": 0.3416666667}}
+  ]
+}

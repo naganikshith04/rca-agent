@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+.env
+node_modules/
+.next/
+web/out/
+data/raw/
+data/noise/
+data/generated/
+data/index/

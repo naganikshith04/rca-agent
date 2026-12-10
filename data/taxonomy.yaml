@@ -1,0 +1,17 @@
+{
+  "note": "Fixed enum of root-cause ids. JSON content (valid YAML) so no YAML dependency is needed.",
+  "causes": [
+    {"id": "db_pool_exhausted", "description": "Application database connection pool has no free connections."},
+    {"id": "disk_full", "description": "A data volume has no free blocks."},
+    {"id": "inode_exhaustion", "description": "A filesystem ran out of inodes while blocks remain free."},
+    {"id": "bad_deploy_config", "description": "A deploy shipped an invalid or wrong-environment configuration."},
+    {"id": "dns_failure", "description": "Name resolution is failing or unreliable."},
+    {"id": "memory_leak_oom", "description": "A process leaks memory until it is killed or stalls in GC."},
+    {"id": "cert_expired", "description": "A TLS certificate has expired."},
+    {"id": "upstream_timeout_cascade", "description": "A slow upstream causes timeouts and retries that spread."},
+    {"id": "cache_stampede", "description": "A hot cache key expires and many clients recompute it at once."},
+    {"id": "thread_deadlock", "description": "Threads or transactions block each other permanently."},
+    {"id": "queue_backlog", "description": "Consumers cannot keep up and the message queue grows."},
+    {"id": "unknown", "description": "No runbook or log evidence supports a known cause."}
+  ]
+}

@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rca-agent"
+version = "0.1.0"
+description = "Root-cause analysis agent over runbooks and incident logs with checked confidence."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "fastapi==0.167.0",
+  "uvicorn==0.56.0",
+  "pydantic==2.14.4",
+  "faiss-cpu==1.16.1",
+  "ollama==0.6.5",
+  "numpy==2.5.5",
+  "httpx==0.29.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["rca*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend", "."]
+markers = [
+  "unit: fully offline test using fakes (default)",
+  "replay: offline test that replays cached model outputs",
+  "live: needs a running Ollama, skipped unless RCA_LIVE=1",
+]

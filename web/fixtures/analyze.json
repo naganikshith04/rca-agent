@@ -1,0 +1,20 @@
+{
+  "_note": "Hand-written fixture that shows the /analyze response shape for the UI smoke test. It is not an evaluation result.",
+  "incident_id": "fixture",
+  "root_cause_id": "disk_full",
+  "explanation": "Writes fail because the volume is full.",
+  "fix": "Free space and expand the volume.",
+  "abstain": false,
+  "label": "resolved",
+  "json_status": "valid",
+  "evidence": [
+    {"kind": "log", "ref": "12", "quote": "No space left on device", "verified": true, "reason": "ok", "source": "db line 4", "relevance": 0.85, "source_text": "could not extend file: No space left on device", "span": [23, 46]},
+    {"kind": "runbook", "ref": "rb_disk_full#1", "quote": "the disk is melting", "verified": false, "reason": "quote_not_in_source", "source": "rb_disk_full / Symptoms", "relevance": 0.6, "source_text": "Writes fail with a missing-space error.", "span": null}
+  ],
+  "trace": [],
+  "signals": {"model_conf": 0.9, "evidence_score": 0.6, "citation_rate": 0.5, "agreement": null, "final_conf": 0.7},
+  "unsupported": false,
+  "warning": null,
+  "threshold": null,
+  "calibrated": false
+}

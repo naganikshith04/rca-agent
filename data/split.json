@@ -1,0 +1,6 @@
+{
+  "note": "Fixed, stratified by difficulty. dev (10) is for prompt tuning and calibrator fitting; test (20) is held out for reporting.",
+  "dev": ["inc01", "inc03", "inc05", "inc11", "inc13", "inc15", "inc19", "inc23", "inc25", "inc28"],
+  "test": ["inc02", "inc04", "inc06", "inc07", "inc08", "inc09", "inc10", "inc12", "inc14", "inc16",
+           "inc17", "inc18", "inc20", "inc21", "inc22", "inc24", "inc26", "inc27", "inc29", "inc30"]
+}
