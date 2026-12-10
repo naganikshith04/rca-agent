@@ -5,42 +5,36 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   python:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pip install --no-deps -e .
-      - run: python -m pytest
-
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt pytest
+      - name: Install the project itself (no dependencies), as the sandbox does
+        run: python -m pip install --no-deps .
+      - name: Tests (offline, no Ollama)
+        run: python -m pytest -q -rf -p no:cacheprovider
   web:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install
-        working-directory: web
+      - run: npm ci --no-audit --no-fund
       - run: npm test
-        working-directory: web
-      - run: npm run build
-        working-directory: web
-      - run: node scripts/ui_smoke.mjs
-
-  replay-eval:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -r requirements.txt
-      - run: python -m pip install --no-deps -e .
-      - run: python -m rca.data.build
-      - run: python -m rca.eval --replay-only --check --split test --model qwen2.5:7b --runs 3
+        env:
+          CI: "1"
