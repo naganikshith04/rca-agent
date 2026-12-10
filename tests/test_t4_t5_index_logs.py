@@ -137,7 +137,7 @@ def test_injection_strings_are_data(db, pattern):
         assert [r["message"] for r in rows] == ["100% done_ok"]
     else:
         assert rows == []
-    assert db.execute("SELECT COUNT(*) FROM logs").fetchone()[0] == 122
+    assert db.execute("SELECT COUNT(*) FROM logs").fetchone()[0] == 123  # 122 "inc" rows + 1 "other" row
 
 
 def test_connection_is_read_only(db):
