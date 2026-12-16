@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "rca-agent"
 version = "0.1.0"
 description = "Root-cause analysis agent over runbooks and incident logs with checked confidence."
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
   "fastapi==0.167.0",
@@ -14,7 +14,7 @@ dependencies = [
   "pydantic==2.14.4",
   "faiss-cpu==1.16.1",
   "ollama==0.6.5",
-  "numpy==2.5.5",
+  "numpy==2.4.6",
   "httpx==0.29.0",
 ]
 

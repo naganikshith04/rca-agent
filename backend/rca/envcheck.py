@@ -27,7 +27,7 @@ def check_env(host: str | None = None, timeout: float = 2.0, settings: Settings 
     host = (host or s.ollama_host).rstrip("/")
     wanted = {"generation": s.model, "generation_optional": s.model_large, "embedding": s.embed_model}
     result: dict = {
-        "python": {"version": ".".join(map(str, sys.version_info[:3])), "ok": sys.version_info >= (3, 10)},
+        "python": {"version": ".".join(map(str, sys.version_info[:3])), "ok": sys.version_info >= (3, 11)},
         "vector_backend": vector_backend(),
         "ollama": {"host": host, "reachable": False, "error": None, "models": []},
         "models": {role: {"tag": tag, "present": False} for role, tag in wanted.items()},
@@ -48,7 +48,7 @@ def check_env(host: str | None = None, timeout: float = 2.0, settings: Settings 
 
 def format_report(r: dict) -> str:
     lines = [
-        f"python        : {r['python']['version']} ({'ok' if r['python']['ok'] else 'needs >= 3.10'})",
+        f"python        : {r['python']['version']} ({'ok' if r['python']['ok'] else 'needs >= 3.11'})",
         f"vector backend: {r['vector_backend']}",
         f"ollama        : {r['ollama']['host']} -> "
         + ("reachable" if r["ollama"]["reachable"] else f"unreachable ({r['ollama']['error']})"),

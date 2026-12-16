@@ -3,6 +3,6 @@ uvicorn==0.56.0
 pydantic==2.14.4
 faiss-cpu==1.16.1
 ollama==0.6.5
-numpy==2.5.5
+numpy==2.4.6
 pytest==9.2.0
 httpx==0.29.0

@@ -17,7 +17,7 @@ Built with AI assistance.
 
 ## Quickstart
 
-Requires Python 3.10+ (3.12 recommended), Node 20+ and [Ollama](https://ollama.com).
+Requires Python 3.11+ (3.12 recommended), Node 20+ and [Ollama](https://ollama.com).
 
 ```bash
 ollama pull qwen2.5:7b          # generation (qwen2.5:14b is optional)

@@ -8,7 +8,7 @@ from rca.calibration import (LeakageError, apply_calibrator, bootstrap_ci, brier
                              fit_calibrator, fit_platt, log_loss, reliability_table)
 from rca.data.load import load_split
 
-FIX = Path(__file__).parent / "fixtures" / "rebucket.json"
+FIX = Path(__file__).resolve().parents[1] / "web" / "fixtures" / "rebucket.json"  # shared with the web tests
 
 
 def test_ece_hand_values():

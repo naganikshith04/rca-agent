@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 import { binsToPath, plotPoint, formatBinSentence, rebucket, threadWeight, sag, findSpan, tileView, DIMS } from "../lib/helpers.js";
 
-const fixture = JSON.parse(readFileSync(new URL("../../tests/fixtures/rebucket.json", import.meta.url)));
+const fixture = JSON.parse(readFileSync(new URL("../fixtures/rebucket.json", import.meta.url)));
 
 const bins = [
   { lo: 0, hi: 0.2, count: 0, mean_conf: null, accuracy: null },
